@@ -75,7 +75,8 @@ export async function logPayment(input: LogPaymentInput): Promise<{ success: boo
         if (cycle === 'daily') daysToAdd = ratio * 1;
         else if (cycle === 'weekly') daysToAdd = ratio * 7;
         else if (cycle === 'bi_weekly') daysToAdd = ratio * 14;
-        else daysToAdd = ratio * 30; // fallback monthly
+        else if (cycle === 'monthly') daysToAdd = ratio * 30;
+        else daysToAdd = ratio * 30;
         
         nextDate.setHours(nextDate.getHours() + (daysToAdd * 24));
       }
@@ -219,6 +220,7 @@ export async function reversePayment(paymentId: string): Promise<{ success: bool
         if (cycle === 'daily') daysToSubtract = ratio * 1;
         else if (cycle === 'weekly') daysToSubtract = ratio * 7;
         else if (cycle === 'bi_weekly') daysToSubtract = ratio * 14;
+        else if (cycle === 'monthly') daysToSubtract = ratio * 30;
         else daysToSubtract = ratio * 30;
         
         nextDate.setHours(nextDate.getHours() - (daysToSubtract * 24));

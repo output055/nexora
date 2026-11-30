@@ -2,7 +2,7 @@
 export type OsPlatform = 'iOS' | 'Android';
 export type PaymentStatus = 'current' | 'overdue' | 'completed';
 export type ResidentialStatus = 'owner' | 'renting' | 'family_house' | 'other';
-export type PaymentCycle = 'daily' | 'weekly' | 'bi_weekly';
+export type PaymentCycle = 'daily' | 'weekly' | 'bi_weekly' | 'monthly';
 
 // ─── RBAC ──────────────────────────────────────────────────────────────────────
 export interface Permission {

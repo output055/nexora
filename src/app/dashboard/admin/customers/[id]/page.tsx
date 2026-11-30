@@ -66,6 +66,7 @@ export default async function CustomerDetailsPage({ params }: { params: Promise<
     if (cycle === 'daily') daysToAdd = (paymentsLeft - 1) * 1;
     else if (cycle === 'weekly') daysToAdd = (paymentsLeft - 1) * 7;
     else if (cycle === 'bi_weekly') daysToAdd = (paymentsLeft - 1) * 14;
+    else if (cycle === 'monthly') daysToAdd = (paymentsLeft - 1) * 30;
     else daysToAdd = (paymentsLeft - 1) * 30;
     
     const d = primaryDevice.next_payment_date ? new Date(primaryDevice.next_payment_date) : new Date();

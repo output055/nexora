@@ -61,7 +61,7 @@ create table if not exists public.customers (
   landlord_contact    text,
   occupation          text,
   place_of_work       text,
-  payment_cycle       text check (payment_cycle in ('daily', 'weekly', 'bi_weekly')),
+  payment_cycle       text check (payment_cycle in ('daily', 'weekly', 'bi_weekly', 'monthly')),
   created_at          timestamptz not null default now(),
   updated_at          timestamptz not null default now()
 );

@@ -97,7 +97,8 @@ export async function POST(request: NextRequest) {
       if (cycle === 'daily') daysToAdd = ratio * 1;
       else if (cycle === 'weekly') daysToAdd = ratio * 7;
       else if (cycle === 'bi_weekly') daysToAdd = ratio * 14;
-      else daysToAdd = ratio * 30; // fallback monthly
+      else if (cycle === 'monthly') daysToAdd = ratio * 30;
+      else daysToAdd = ratio * 30;
       
       nextDate.setHours(nextDate.getHours() + (daysToAdd * 24));
     }

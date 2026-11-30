@@ -602,6 +602,7 @@ export default function DeviceOnboardingPage() {
                   { value: 'daily', label: 'Daily' },
                   { value: 'weekly', label: 'Weekly' },
                   { value: 'bi_weekly', label: 'Bi-weekly' },
+                  { value: 'monthly', label: 'Monthly' },
                 ]} />
               </div>
             )}

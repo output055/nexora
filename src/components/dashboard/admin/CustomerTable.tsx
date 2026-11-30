@@ -27,7 +27,7 @@ type SortKey = 'full_name' | 'remaining_balance' | 'payment_status' | 'created_a
 type SortDir = 'asc' | 'desc';
 type StatusFilter = 'all' | 'current' | 'overdue';
 type PlatformFilter = 'all' | 'iOS' | 'Android';
-type CycleFilter = 'all' | 'daily' | 'weekly' | 'bi_weekly';
+type CycleFilter = 'all' | 'daily' | 'weekly' | 'bi_weekly' | 'monthly';
 
 export function CustomerTable({ customers, onCustomerUpdate }: CustomerTableProps) {
   const router = useRouter();
@@ -223,7 +223,7 @@ export function CustomerTable({ customers, onCustomerUpdate }: CustomerTableProp
               <div className="w-px bg-white/8 self-stretch mx-1" />
               <div className="flex gap-1.5 items-center">
               <span className="text-xs text-slate-600 font-medium mr-0.5">Cycle:</span>
-              {(['all', 'daily', 'weekly', 'bi_weekly'] as const).map((c) => (
+              {(['all', 'daily', 'weekly', 'bi_weekly', 'monthly'] as const).map((c) => (
                 <button
                   key={c}
                   id={`filter-cycle-${c}`}

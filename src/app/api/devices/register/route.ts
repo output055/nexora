@@ -99,7 +99,7 @@ function parseRegisterPayload(formData: FormData):
 
   if (!payload.occupation) return { error: 'Occupation is required.' };
   if (!payload.place_of_work) return { error: 'Place of work is required.' };
-  if (!['daily', 'weekly', 'bi_weekly'].includes(payload.payment_cycle)) return { error: 'Preferred payment cycle is required.' };
+  if (!['daily', 'weekly', 'bi_weekly', 'monthly'].includes(payload.payment_cycle)) return { error: 'Preferred payment cycle is required.' };
 
   return {
     payload: {

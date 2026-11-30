@@ -63,6 +63,7 @@ const calculateOverdueCycles = (paymentCycle?: string, nextPaymentDate?: string 
   let cycleDays = 1;
   if (paymentCycle === 'weekly') cycleDays = 7;
   else if (paymentCycle === 'bi_weekly') cycleDays = 14;
+  else if (paymentCycle === 'monthly') cycleDays = 30;
 
   return Math.max(1, Math.floor(diffDays / cycleDays) + 1);
 };
